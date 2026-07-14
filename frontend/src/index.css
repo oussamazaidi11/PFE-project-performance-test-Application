@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------- */
+/* 1. BASE STYLES                                                             */
+/* -------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    color-scheme: dark;
+    --background: 222.2 84% 4.9%; 
+    --foreground: 210 40% 98%;
+  }
+  #root {
+  background-color: transparent !important;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+}
+
+  * {
+    @apply border-slate-800;
+  }
+
+  html, body {
+    /* REMOVE: @apply bg-[#030712]; */
+    @apply text-slate-50 antialiased; 
+    background-color: transparent; /* Force transparency */
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+}
+  
+}
+
+/* -------------------------------------------------------------------------- */
+/* 2. CUSTOM UTILITIES (Components)                                          */
+/* -------------------------------------------------------------------------- */
+@layer components {
+  /* High-tech glowing card for your metrics */
+  .stats-card {
+    @apply bg-slate-900/50 border border-slate-800 rounded-xl p-4 transition-all duration-300;
+    backdrop-filter: blur(8px);
+  }
+
+  .stats-card:hover {
+    @apply border-blue-500/50 bg-slate-900/80;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.1);
+  }
+
+  /* Primary Action Button */
+  .btn-primary {
+    @apply px-6 py-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-lg 
+           transition-all active:scale-95 shadow-lg shadow-blue-900/20;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3. CUSTOM SCROLLBAR                                                        */
+/* -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-950;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-800 rounded-full hover:bg-slate-700 transition-colors;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 4. SELECTION COLOR                                                         */
+/* -------------------------------------------------------------------------- */
+::selection {
+  @apply bg-blue-500/30 text-blue-200;
+}
